@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishita’s Date Personality Test 😌</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: #222;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+}
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: #e63950;
+}
+.hidden {
+    display: none;
+}
+.flirt {
+    margin-top: 15px;
+    font-style: italic;
+    color: #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Krishita, what kind of date do you secretly want 👀</h2>
+    <p>Answer honestly. I will know if you lie. I just feel these things.</p>
+
+    <div id="quiz"></div>
+    <div id="flirtBox" class="flirt"></div>
+    <div id="result" class="hidden"></div>
+</div>
+
+<script>
+
+const questions = [
+{
+q: "Pick your energy for the night",
+a: [
+{ text: "I want chaos and adrenaline", type: "adventure", flirt: "oh you’re the dangerous type… noted" },
+{ text: "Soft vibes, main character energy", type: "romantic", flirt: "of course you are… i expected nothing less" },
+{ text: "I just want to chill and exist", type: "chill", flirt: "so basically you want me but with less effort" },
+{ text: "I want to drink and make bad decisions", type: "wild", flirt: "this is already going exactly how i hoped" }
+]
+},
+{
+q: "Ideal outfit vibe",
+a: [
+{ text: "Cute but practical", type: "adventure", flirt: "you’re definitely the ‘i’ll still beat you at this’ kind" },
+{ text: "Effortlessly hot", type: "romantic", flirt: "effortless for you maybe… dangerous for me" },
+{ text: "Whatever is clean", type: "chill", flirt: "honestly respect… low effort high impact" },
+{ text: "Something I can spill alcohol on", type: "wild", flirt: "yeah we’re not making it home early are we" }
+]
+},
+{
+q: "How much social interaction are we doing",
+a: [
+{ text: "Competing with each other", type: "adventure", flirt: "i hope you’re ready to lose btw" },
+{ text: "Just us two", type: "romantic", flirt: "okay this is getting suspiciously cute" },
+{ text: "Minimal talking pls", type: "chill", flirt: "silent but judging me… i see" },
+{ text: "Everyone is my friend tonight", type: "wild", flirt: "i’m already mentally preparing for chaos" }
+]
+},
+{
+q: "Your patience level",
+a: [
+{ text: "I need stimulation constantly", type: "adventure", flirt: "say less… i’ll keep up" },
+{ text: "I enjoy slow moments", type: "romantic", flirt: "this is where i accidentally fall for you isn’t it" },
+{ text: "I could nap anywhere", type: "chill", flirt: "honestly same… we’d be unstoppable and asleep" },
+{ text: "Depends on the alcohol level", type: "wild", flirt: "very concerning but i’m listening" }
+]
+},
+{
+q: "Pick a red flag you would ignore",
+a: [
+{ text: "Too competitive", type: "adventure", flirt: "good because i’m not letting you win easily" },
+{ text: "Too charming", type: "romantic", flirt: "wow so you’re already accepting your fate" },
+{ text: "Too quiet", type: "chill", flirt: "i’ll take that as mysterious not boring" },
+{ text: "Drinks too much", type: "wild", flirt: "this feels like a trap but okay" }
+]
+}
+];
+
+let index = 0;
+
+let scores = {
+adventure: 0,
+romantic: 0,
+chill: 0,
+wild: 0
+};
+
+function showQuestion() {
+    const quiz = document.getElementById("quiz");
+    const flirtBox = document.getElementById("flirtBox");
+
+    quiz.innerHTML = "";
+    flirtBox.innerHTML = "";
+
+    if (index >= questions.length) {
+        showResult();
+        return;
+    }
+
+    let q = document.createElement("h3");
+    q.innerText = questions[index].q;
+    quiz.appendChild(q);
+
+    questions[index].a.forEach(option => {
+        let btn = document.createElement("button");
+        btn.innerText = option.text;
+
+        btn.onclick = () => {
+            scores[option.type]++;
+            flirtBox.innerText = option.flirt;
+
+            setTimeout(() => {
+                index++;
+                showQuestion();
+            }, 900);
+        };
+
+        quiz.appendChild(btn);
+    });
+}
+
+function showResult() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("flirtBox").classList.add("hidden");
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.classList.remove("hidden");
+
+    let finalType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+    let resultText = "";
+
+    if (finalType === "adventure") {
+        resultText = "Krishita you are an adrenaline gremlin. We are going Go Karting or Arcade and I will absolutely win.";
+    }
+
+    if (finalType === "romantic") {
+        resultText = "Krishita you want soft romantic main character energy. Beach and wine or a cute museum date it is.";
+    }
+
+    if (finalType === "chill") {
+        resultText = "Krishita you want low effort high vibe. Movie date or just chilling somewhere cozy.";
+    }
+
+    if (finalType === "wild") {
+        resultText = "Krishita you are a certified problem. We are getting sloshed and seeing what happens.";
+    }
+
+    resultDiv.innerHTML = `
+        <h2>Final verdict 😌</h2>
+        <p>${resultText}</p>
+        <p><b>You have now legally committed to this date. There is no backing out. I don’t make the rules.</b></p>
+        <button onclick="sendResult('${resultText}')">Send him the result 👀</button>
+    `;
+}
+
+function sendResult(text) {
+    const phone = "918340202273"; // PUT YOUR NUMBER HERE
+    const message = encodeURIComponent("Hi I took your stupid quiz. Result: " + text);
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
